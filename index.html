@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>qAkiso | Discord Server Architect & YouTube Growth Strategist</title>
+  <meta name="description" content="qAkiso: Expert in building thriving Discord communities and viral Minecraft YouTube strategies. 100+ servers managed, 1M+ views generated."/>
+  <meta name="keywords" content="Discord management, YouTube growth, Minecraft thumbnails, server architect"/>
+  <meta property="og:title" content="qAkiso - Discord & YouTube Expert"/>
+  <meta property="og:description" content="Dominate Discord and explode on YouTube with proven strategies."/>
+  <meta property="og:image" content="high-1764763956.jpg"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0a001a;
+      --primary: #C229FF;
+      --accent: #8B00FF;
+      --text: #e8e0ff;
+      --glass: rgba(30,10,60,0.4);
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* Enhanced Cosmic Background */
+    .stars {
+      position: fixed;
+      inset: 0;
+      background: 
+        radial-gradient(ellipse at 20% 80%, #2a006655 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, #8B00FF44 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, #C229FF22 0%, transparent 70%),
+        var(--bg);
+      z-index: -2;
+      animation: nebulaShift 60s ease-in-out infinite alternate;
+    }
+    .stars::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: 
+        radial-gradient(white 1px, transparent 1px),
+        radial-gradient(white 0.5px, transparent 0.5px);
+      background-size: 80px 80px, 40px 40px;
+      animation: twinkle 14s linear infinite, drift 200s linear infinite;
+      opacity: 0.7;
+    }
+    @keyframes twinkle { 0%,100% {opacity:0.5} 50% {opacity:0.9} }
+    @keyframes nebulaShift { 0% {transform: scale(1) rotate(0deg);} 100% {transform: scale(1.05) rotate(1deg);} }
+    @keyframes drift { from {background-position: 0 0;} to {background-position: 100px 100px;} }
+
+    /* Title that hides on scroll down and stays hidden */
+    .fixed-title {
+      position: fixed;
+      top: 0; left: 0; width: 100%;
+      padding: 1.8rem 2rem;
+      background: rgba(10,0,26,0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid #C229FF44;
+      z-index: 1000;
+      text-align: center;
+      transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .fixed-title.hide {
+      transform: translateY(-100%);
+      opacity: 0;
+    }
+    .fixed-title h1 {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(2.8rem, 7vw, 4.5rem);
+      font-weight: 900;
+      background: linear-gradient(90deg, #000000, #C229FF, #8B00FF, #000000);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 60px #C229FF;
+      letter-spacing: 2px;
+    }
+
+    .container { 
+      max-width: 1280px; 
+      margin: 0 auto; 
+      padding: 0 2rem; 
+      padding-top: 140px; 
+      transition: padding-top 0.5s ease; 
+    }
+
+    header { 
+      text-align:center; 
+      padding:6rem 0 4rem; 
+      animation: fadeInUp 1s ease-out;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .avatar {
+      width:220px;height:220px;border-radius:50%;
+      border:7px solid transparent;
+      background: linear-gradient(#000,#000) padding-box,
+                  linear-gradient(45deg,#C229FF,#8B00FF) border-box;
+      box-shadow:0 0 90px #C229FF77, inset 0 0 40px #8B00FF44;
+      animation:float 8s ease-in-out infinite;
+      margin:2rem 0;
+      transition: transform 0.3s ease;
+    }
+    .avatar:hover { transform: scale(1.05); }
+    @keyframes float {0%,100%{transform:translateY(0)}50%{transform:translateY(-30px)}}
+
+    .subtitle { 
+      font-size:1.9rem; 
+      letter-spacing:3px; 
+      opacity:0.92; 
+      font-weight: 300;
+    }
+
+    .about {
+      max-width:900px; 
+      margin:8rem auto; 
+      text-align:center; 
+      font-size:1.35rem;
+      background:var(--glass); 
+      backdrop-filter:blur(12px);
+      padding:3.5rem 3rem; 
+      border-radius:28px; 
+      border:1px solid #C229FF33;
+      box-shadow:0 20px 60px rgba(194,41,255,0.3);
+      animation: fadeInUp 1s ease-out 0.2s both;
+    }
+
+    .stats { 
+      display:grid; 
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); 
+      gap:2rem; 
+      margin:10rem 0; 
+    }
+    .stat-card { 
+      background:var(--glass); 
+      backdrop-filter:blur(12px); 
+      border:1px solid #C229FF33;
+      border-radius:24px; 
+      padding:2.8rem 1.5rem; 
+      text-align:center; 
+      transition:all .5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+    }
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(194,41,255,0.1), transparent);
+      transition: left 0.6s;
+    }
+    .stat-card:hover::before { left: 100%; }
+    .stat-card:hover { 
+      transform: translateY(-20px) scale(1.02); 
+      box-shadow:0 40px 80px rgba(194,41,255,0.5);
+      border-color: #C229FF66;
+    }
+    .stat-card h3 { 
+      font-size:3.4rem; 
+      color:#C229FF; 
+      text-shadow:0 0 30px #C229FF;
+      font-family: 'Orbitron', monospace;
+      font-weight: 700;
+    }
+    .stat-card p { font-weight: 300; opacity: 0.9; }
+
+    .gallery { 
+      display:grid; 
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); 
+      gap:2rem; 
+      margin:10rem 0; 
+    }
+    .thumb { 
+      border-radius:20px; 
+      overflow:hidden; 
+      box-shadow:0 25px 50px #0009; 
+      transition:all .7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      cursor: pointer;
+    }
+    .thumb::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(45deg, #C229FF44, #8B00FF44);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .thumb:hover::after { opacity: 1; }
+    .thumb img { 
+      width:100%; 
+      height: auto; 
+      display: block; 
+      transition:transform .9s ease;
+    }
+    .thumb:hover img { 
+      transform:scale(1.22); 
+    }
+    .thumb:hover { 
+      box-shadow:0 0 90px #C229FFaa; 
+      transform:translateY(-12px) scale(1.02); 
+    }
+
+    /* Connect Section - Socials in one horizontal line */
+    .connect {
+      margin: 12rem auto 8rem;
+      text-align: center;
+    }
+    .connect h2 {
+      font-size: 3.8rem;
+      margin-bottom: 4rem;
+      text-shadow: 0 0 50px #C229FF;
+      font-family: 'Orbitron', monospace;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+    .social-grid {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding: 1rem 0;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .social-grid::-webkit-scrollbar { display: none; }
+    .social-card {
+      background: var(--glass);
+      backdrop-filter: blur(15px);
+      border: 1px solid #C229FF55;
+      border-radius: 26px;
+      padding: 2rem 1.2rem;
+      transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      min-width: 200px;
+      flex: 0 0 auto;
+      text-align: center;
+    }
+    .social-card i {
+      font-size: 3rem;
+      background: linear-gradient(45deg, #C229FF, #8B00FF);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.8rem;
+      transition: transform 0.3s;
+    }
+    .social-card:hover i { transform: scale(1.2); }
+    .social-card h3 { 
+      font-size:1.4rem; 
+      margin:0.5rem 0; 
+      font-weight: 600;
+    }
+    .social-card a {
+      color: #C229FF;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 600;
+      word-break: break-word;
+      transition: color 0.3s;
+    }
+    .social-card:hover a { color: #ffffff; }
+    .social-card:hover {
+      transform: translateY(-22px) scale(1.05);
+      box-shadow: 0 45px 90px rgba(194,41,255,0.7);
+      border-color: #C229FF;
+    }
+
+    .discord-btn {
+      display:inline-flex;
+      align-items:center;
+      gap:1.2rem;
+      margin:10rem auto;
+      padding:2.2rem 5rem;
+      font-size:2.3rem;
+      font-weight:700;
+      color:white;
+      background:linear-gradient(45deg,#C229FF,#8B00FF);
+      border-radius:80px;
+      text-decoration:none;
+      box-shadow:0 30px 80px rgba(194,41,255,0.7);
+      transition:all .4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+      font-family: 'Orbitron', monospace;
+      letter-spacing: 1px;
+    }
+    .discord-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.6s;
+    }
+    .discord-btn:hover::before { transform: translateX(100%); }
+    .discord-btn:hover { 
+      transform:translateY(-18px) scale(1.05); 
+      box-shadow:0 55px 110px rgba(194,41,255,0.9); 
+    }
+
+    footer { 
+      text-align:center; 
+      padding:6rem 0 3rem; 
+      opacity:0.8; 
+      font-size:1.1rem; 
+      border-top: 1px solid #C229FF33;
+      margin-top: 4rem;
+      font-weight: 300;
+    }
+
+    @media (max-width:768px) {
+      .container { padding: 0 1rem; }
+      .social-grid { gap:1rem; }
+      .social-card { min-width:160px; padding:1.5rem 1rem; }
+      .social-card i { font-size:2.5rem; }
+      .social-card h3 { font-size:1.2rem; }
+      .social-card a { font-size:0.9rem; }
+      header { padding:4rem 0 3rem; }
+      .about { margin:4rem auto; padding:2.5rem 2rem; font-size:1.2rem; }
+      .stats, .gallery { grid-template-columns:1fr; }
+      .connect h2 { font-size:3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Title that disappears on first scroll down and stays gone -->
+  <div class="fixed-title" id="pageTitle">
+    <h1>qAkiso</h1>
+  </div>
+
+  <div class="stars"></div>
+
+  <div class="container" id="mainContainer">
+    <header>
+      <img src="high-1764763956.jpg" alt="qAkiso Profile Picture" class="avatar" loading="lazy">
+      <p class="subtitle">Discord Server Architect • YouTube Growth Strategist</p>
+    </header>
+
+    <section class="about">
+      I build thriving Discord empires from scratch — turning empty servers into vibrant communities of thousands strong.<br>
+      As a YouTube growth strategist, I craft viral Minecraft content strategies that have generated over 1 million views and pushed 18 channels past 100K subscribers in 2025 alone.<br>
+      Specializing in hyper-engaged communities, custom bots, professional moderation systems, and thumbnail + title optimization that actually works.<br>
+      If you're ready to dominate Discord and explode on YouTube, you're in the right void.
+    </section>
+
+    <section class="stats">
+      <div class="stat-card">
+        <h3>100+</h3>
+        <p>Discord Servers Managed</p>
+      </div>
+      <div class="stat-card">
+        <h3>200K+</h3>
+        <p>Members Across Servers</p>
+      </div>
+      <div class="stat-card">
+        <h3>1M++</h3>
+        <p>YouTube Views Generated</p>
+      </div>
+      <div class="stat-card">
+        <h3>18</h3>
+        <p>Channels to 100K+ in 2025</p>
+      </div>
+    </section>
+
+    <h2 style="text-align:center;font-size:3.8rem;margin:8rem 0 4rem;text-shadow:0 0 50px #C229FF; font-family:'Orbitron',monospace; letter-spacing:2px;">
+      Thumbnail Showcase
+    </h2>
+
+    <div class="gallery">
+      <div class="thumb"><img src="thumb1.jpg" alt="Minecraft YouTube Thumbnail 1" loading="lazy"></div>
+      <div class="thumb"><img src="thumb2.jpg" alt="Minecraft YouTube Thumbnail 2" loading="lazy"></div>
+      <div class="thumb"><img src="thumb3.jpg" alt="Minecraft YouTube Thumbnail 3" loading="lazy"></div>
+      <div class="thumb"><img src="thumb4.jpg" alt="Minecraft YouTube Thumbnail 4" loading="lazy"></div>
+      <div class="thumb"><img src="thumb5.jpg" alt="Minecraft Hardcore 100 Days Thumbnail" loading="lazy"></div>
+      <div class="thumb"><img src="thumb6.jpg" alt="AI Villager Uprising Thumbnail" loading="lazy"></div>
+    </div>
+
+    <!-- Connect With Me -->
+    <section class="connect">
+      <h2>Connect With Me</h2>
+      <div class="social-grid">
+        <div class="social-card">
+          <i class="fab fa-discord"></i>
+          <h3>Discord Server</h3>
+          <a href="https://discord.gg/2tdFt6MYJZ" target="_blank" rel="noopener">discord.gg/2tdFt6MYJZ</a>
+        </div>
+        <div class="social-card">
+          <i class="fab fa-youtube"></i>
+          <h3>YouTube</h3>
+          <a href="https://youtube.com/@qAkiso" target="_blank" rel="noopener">@qAkiso</a>
+        </div>
+        <div class="social-card">
+          <i class="fab fa-twitter"></i>
+          <h3>Twitter / X</h3>
+          <a href="https://twitter.com/qAkiso" target="_blank" rel="noopener">@qAkiso</a>
+        </div>
+      </div>
+    </section>
+
+    <div style="text-align:center;">
+      <a href="https://discord.gg/2tdFt6MYJZ" target="_blank" rel="noopener" class="discord-btn">
+        <i class="fab fa-discord"></i> Join My Server
+      </a>
+    </div>
+
+    <footer>© 2025 qAkiso — Built in the void</footer>
+  </div>
+
+  <!-- Enhanced Script: Hide title, adjust padding, add fade-ins -->
+  <script>
+    const title = document.getElementById('pageTitle');
+    const container = document.getElementById('mainContainer');
+    let hasScrolled = false;
+    window.addEventListener('scroll', () => {
+      if (!hasScrolled && window.pageYOffset > 100) {
+        title.classList.add('hide');
+        container.style.paddingTop = '2rem';
+        hasScrolled = true;
+      }
+    });
+
+    // Intersection Observer for fade-in animations
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.animation = 'fadeInUp 1s ease-out both';
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.stat-card, .thumb, .social-card').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
